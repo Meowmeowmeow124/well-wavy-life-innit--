@@ -138,15 +138,15 @@
         /* Floating Character Name Labels */
         .name-tag {
             position: absolute;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             color: #26211e;
             border: 1.5px solid #e59a2d;
             font-family: 'Fredoka', sans-serif;
             font-size: 0.8rem;
             padding: 2px 12px;
             border-radius: 50px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            z-index: 20;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            z-index: 25;
             white-space: nowrap;
         }
 
@@ -231,26 +231,59 @@
             100% { left: 105%; top: 68px; transform: rotate(6deg); }
         }
 
-        /* ================= SLIDE 3: ICE SKATING DANCE ================= */
+        /* ================= SLIDE 3: ACCURATE ICE SKATING DANCE ================= */
         .ice-stage {
-            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 66%, #bae6fd 66%, #7dd3fc 100%);
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 64%, #bae6fd 64%, #7dd3fc 100%);
+        }
+
+        .ice-rink-line {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 78%;
+            height: 18px;
+            border: 2px dashed rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            z-index: 4;
+        }
+
+        .ice-sparkle {
+            position: absolute;
+            bottom: 22px;
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: skateSparkle 1.8s infinite ease-out;
+            z-index: 6;
+        }
+        .sp1 { left: 24%; animation-delay: 0s; }
+        .sp2 { left: 50%; animation-delay: 0.6s; }
+        .sp3 { right: 24%; animation-delay: 1.2s; }
+
+        @keyframes skateSparkle {
+            0%   { opacity: 0; transform: translateY(0) scale(0.7); }
+            45%  { opacity: 1; transform: translateY(-8px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-16px) scale(0.8); }
         }
 
         .skater-nur {
             position: absolute;
-            bottom: 20px;
-            width: 140px;
-            height: 195px;
-            animation: iceSkateDance 3.2s infinite ease-in-out;
+            bottom: 18px;
+            width: 132px;
+            height: 182px;
+            transform-origin: bottom center;
+            animation: realisticSkateGlide 4s ease-in-out infinite;
             z-index: 9;
         }
 
-        @keyframes iceSkateDance {
-            0%   { transform: translateX(-68px) rotate(-7deg) translateY(0); }
-            25%  { transform: translateX(0px) rotate(6deg) translateY(-12px); }
-            50%  { transform: translateX(68px) rotate(8deg) translateY(0); }
-            75%  { transform: translateX(0px) rotate(-6deg) translateY(-12px); }
-            100% { transform: translateX(-68px) rotate(-7deg) translateY(0); }
+        @keyframes realisticSkateGlide {
+            0%   { transform: translateX(-95px) translateY(0px) rotate(-10deg) scaleX(1); }
+            18%  { transform: translateX(-48px) translateY(-6px) rotate(-5deg) scaleX(1); }
+            35%  { transform: translateX(0px) translateY(-11px) rotate(4deg) scaleX(1); }
+            50%  { transform: translateX(52px) translateY(-4px) rotate(10deg) scaleX(1); }
+            68%  { transform: translateX(92px) translateY(0px) rotate(12deg) scaleX(1); }
+            84%  { transform: translateX(15px) translateY(-9px) rotate(-7deg) scaleX(1); }
+            100% { transform: translateX(-95px) translateY(0px) rotate(-10deg) scaleX(1); }
         }
 
         /* ================= SLIDE 5: ROLLING IN CIRCLE (WAVY HAIR) ================= */
@@ -479,9 +512,11 @@
 
         .snow-layer {
             position: absolute;
-            inset: 0;
+            top: 34px;
+            left: 0;
+            right: 0;
             color: #ffffff;
-            font-size: 1rem;
+            font-size: 0.95rem;
             pointer-events: none;
             z-index: 12;
         }
@@ -489,9 +524,9 @@
         .s13-devid {
             position: absolute;
             left: 24px;
-            bottom: 14px;
-            width: 120px;
-            height: 185px;
+            bottom: 12px;
+            width: 115px;
+            height: 170px;
             animation: freezeShiver 0.25s infinite linear;
             z-index: 9;
         }
@@ -505,9 +540,9 @@
         .s13-nur {
             position: absolute;
             right: -130px;
-            bottom: 14px;
-            width: 120px;
-            height: 185px;
+            bottom: 12px;
+            width: 115px;
+            height: 170px;
             z-index: 9;
         }
 
@@ -646,18 +681,18 @@
         @keyframes walkSitNur {
             0%   { left: -110px; transform: translateY(0); }
             30%  { left: 32px; transform: translateY(0); }
-            42%  { left: 36px; transform: translateY(14px); } /* Sits in corner chair */
+            42%  { left: 36px; transform: translateY(14px); }
             78%  { left: 36px; transform: translateY(14px) rotate(0deg); }
-            88%  { left: 36px; transform: translateY(10px) rotate(5deg); } /* Laughs & sips chai */
+            88%  { left: 36px; transform: translateY(10px) rotate(5deg); }
             100% { left: 36px; transform: translateY(14px) rotate(0deg); }
         }
 
         @keyframes walkSitDevid {
             0%   { right: -110px; transform: translateY(0); }
             30%  { right: 32px; transform: translateY(0); }
-            42%  { right: 36px; transform: translateY(14px); } /* Sits in corner chair */
+            42%  { right: 36px; transform: translateY(14px); }
             78%  { right: 36px; transform: translateY(14px) rotate(0deg); }
-            88%  { right: 36px; transform: translateY(10px) rotate(-5deg); } /* Laughs & sips chai */
+            88%  { right: 36px; transform: translateY(10px) rotate(-5deg); }
             100% { right: 36px; transform: translateY(14px) rotate(0deg); }
         }
 
@@ -748,14 +783,10 @@
                 <div class="plane-group">
                     <div class="name-tag" style="top:-22px; left:36px;">Nur ✈️</div>
                     <svg viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Airplane Body -->
                         <path d="M20 52 L135 52 C155 52, 168 46, 172 42 C166 36, 150 34, 132 34 L45 34 L25 14 L12 14 L22 36 L10 42 L10 48 Z" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-                        <!-- Wing -->
                         <path d="M72 44 L105 44 L82 68 L64 68 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-                        <!-- Windows with Nur peeking out -->
                         <circle cx="95" cy="42" r="5" fill="#bae6fd" stroke="#475569" stroke-width="1.2"/>
                         <circle cx="112" cy="42" r="6.5" fill="#fef3c7" stroke="#e59a2d" stroke-width="1.5"/>
-                        <!-- Mini Nur in Window -->
                         <circle cx="112" cy="42" r="4" fill="#eab696"/>
                         <path d="M107 42 C107 37, 117 37, 117 42" stroke="#291711" stroke-width="2.5" fill="none"/>
                         <circle cx="129" cy="42" r="5" fill="#bae6fd" stroke="#475569" stroke-width="1.2"/>
@@ -775,8 +806,12 @@
                 <p class="caption-text">Plot twist: She steps onto the ice and starts dancing rockingly on skates! ⛸️🔥</p>
             </div>
             <div class="video-stage ice-stage">
+                <div class="name-tag center-top">Nur ⛸️💃</div>
+                <div class="ice-rink-line"></div>
+                <span class="ice-sparkle sp1">❄️</span>
+                <span class="ice-sparkle sp2">✨</span>
+                <span class="ice-sparkle sp3">❄️</span>
                 <div class="skater-nur">
-                    <div class="name-tag center-top" style="top:-18px;">Nur ⛸️💃</div>
                     <div id="nurMount3"></div>
                 </div>
             </div>
@@ -929,14 +964,12 @@
             <div class="video-stage" id="stage12">
                 <div class="s12-bubble">Nur: “oh i think your muffler's cute”</div>
 
-                <!-- Devid Melting -->
                 <div class="s12-devid">
                     <div class="name-tag name-tag-devid" style="top:-22px; left:24px;">Devid 😳</div>
                     <div id="devidMount12"></div>
                 </div>
                 <div class="melt-puddle"></div>
 
-                <!-- Nur Entering -->
                 <div class="s12-nur">
                     <div class="name-tag" style="top:-22px; left:30px;">Nur ✨</div>
                     <div id="nurMount12"></div>
@@ -954,16 +987,16 @@
                 <div class="tag-badge">Step 4 • Weather Reality Check ❄️</div>
                 <h2>Freezing Cold vs. Meghalaya Chill</h2>
             </div>
-            <div class="video-stage cold-stage" id="stage13" style="height: 205px;">
+            <div class="video-stage cold-stage" id="stage13" style="height: 210px;">
                 <div class="snow-layer">❄️ &nbsp;&nbsp; ❄️ &nbsp;&nbsp;&nbsp;&nbsp; ❄️ &nbsp;&nbsp; ❄️</div>
 
                 <div class="s13-devid">
-                    <div class="name-tag name-tag-devid" style="top:-20px; left:22px;">Devid 🥶</div>
+                    <div class="name-tag name-tag-devid" style="top:8px; left:24px;">Devid</div>
                     <div id="devidMount13"></div>
                 </div>
 
                 <div class="s13-nur">
-                    <div class="name-tag" style="top:-20px; left:28px;">Nur 😌</div>
+                    <div class="name-tag" style="top:8px; left:28px;">Nur</div>
                     <div id="nurMount13"></div>
                 </div>
             </div>
@@ -999,35 +1032,27 @@
                 <div class="cafe-lights">💡✨💡✨💡</div>
                 <div class="cafe-sign">☕ Cozy Corner Chai Cafe</div>
 
-                <!-- Nur Walking In & Sitting -->
                 <div class="cafe-nur">
                     <div class="name-tag" style="top:-20px; left:28px;">Nur ✨</div>
                     <div id="nurMount14"></div>
                 </div>
 
-                <!-- Center Table, Corner Chairs & Steaming Chai -->
                 <div class="cafe-table-set">
                     <svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Left Corner Chair Back -->
                         <rect x="6" y="42" width="12" height="54" rx="4" fill="#451a03"/>
                         <rect x="6" y="66" width="32" height="8" rx="3" fill="#78350f"/>
-                        <!-- Right Corner Chair Back -->
                         <rect x="162" y="42" width="12" height="54" rx="4" fill="#451a03"/>
                         <rect x="142" y="66" width="32" height="8" rx="3" fill="#78350f"/>
-                        <!-- Cozy Wooden Table -->
                         <rect x="44" y="54" width="92" height="8" rx="4" fill="#fbbf24"/>
                         <rect x="85" y="62" width="10" height="34" fill="#b45309"/>
                         <rect x="66" y="92" width="48" height="6" rx="3" fill="#78350f"/>
-                        <!-- Two Cups of Chai -->
                         <rect x="62" y="40" width="14" height="14" rx="3" fill="#ffffff"/>
                         <rect x="104" y="40" width="14" height="14" rx="3" fill="#ffffff"/>
-                        <!-- Rising Chai Steam -->
                         <path class="chai-steam" d="M68 36 Q65 28 69 20" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
                         <path class="chai-steam" d="M110 36 Q113 28 109 20" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
                     </svg>
                 </div>
 
-                <!-- Devid Walking In & Sitting -->
                 <div class="cafe-devid">
                     <div class="name-tag name-tag-devid" style="top:-20px; left:22px;">Devid 🧣</div>
                     <div id="devidMount14"></div>
@@ -1055,16 +1080,19 @@
     <script>
         const TOTAL_SLIDES = 14;
 
-        /* Reusable SVG Generator for Nur (Voluminous Wavy/Curly Hair, Warm Smile, Black Top, Watch) */
         function getNurSVG(mode = 'default') {
             const leftArm = mode === 'sing'
                 ? `<path d="M48 84 L38 106 L58 104" stroke="#e5b090" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
                 : mode === 'cute'
                 ? `<path d="M48 84 L36 66 L52 54" stroke="#e5b090" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : mode === 'skate'
+                ? `<path d="M48 84 L26 68" stroke="#e5b090" stroke-width="8" stroke-linecap="round"/>`
                 : `<path d="M48 84 L36 112" stroke="#e5b090" stroke-width="8" stroke-linecap="round"/>`;
 
             const rightArm = mode === 'chai'
                 ? `<path d="M92 84 L106 102 L96 108" stroke="#e5b090" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : mode === 'skate'
+                ? `<path d="M92 84 L114 68" stroke="#e5b090" stroke-width="8" stroke-linecap="round"/>`
                 : `<path d="M92 84 L104 112" stroke="#e5b090" stroke-width="8" stroke-linecap="round"/>`;
 
             const skates = mode === 'skate'
@@ -1081,51 +1109,41 @@
 
             return `
             <svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
-                <!-- Voluminous Wavy Curly Hair (Back) -->
                 <path d="M36 42 C18 62, 16 96, 26 118 C32 128, 44 126, 48 116 L92 116 C96 126, 108 128, 114 118 C124 96, 122 62, 104 42 Z" fill="#2b1810"/>
-                <!-- Curly Waves Texture -->
                 <circle cx="28" cy="86" r="10" fill="#2b1810"/>
                 <circle cx="26" cy="106" r="11" fill="#3a2015"/>
                 <circle cx="112" cy="86" r="10" fill="#2b1810"/>
                 <circle cx="114" cy="106" r="11" fill="#3a2015"/>
 
-                <!-- Jeans -->
                 <rect x="54" y="132" width="13" height="46" rx="5" fill="#334155"/>
                 <rect x="73" y="132" width="13" height="46" rx="5" fill="#1e293b"/>
                 ${skates}
 
-                <!-- Stylish Black Top -->
                 <path d="M47 80 L93 80 L97 134 L43 134 Z" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
                 <path d="M60 80 Q70 89 80 80" stroke="#3f3f46" stroke-width="1.8" fill="none"/>
 
                 ${leftArm}
                 ${rightArm}
-                <!-- Smartwatch on Left Wrist -->
                 <rect x="33" y="104" width="7" height="5" rx="1.5" fill="#475569"/>
 
-                <!-- Neck & Face -->
                 <rect x="64" y="68" width="12" height="14" rx="4" fill="#dfa684"/>
                 <ellipse cx="70" cy="49" rx="23" ry="24" fill="#eab696"/>
 
-                <!-- Wavy Curly Bangs & Side Curls -->
                 <path d="M45 48 C43 22, 62 17, 70 22 C78 17, 97 22, 95 48 C91 34, 79 29, 70 32 C61 29, 49 34, 45 48 Z" fill="#2b1810"/>
                 <path d="M45 45 C36 68, 36 96, 44 116" stroke="#3a2015" stroke-width="8" stroke-linecap="round" fill="none"/>
                 <path d="M95 45 C104 68, 104 96, 96 116" stroke="#3a2015" stroke-width="8" stroke-linecap="round" fill="none"/>
 
-                <!-- Warm Expressive Eyes -->
                 <ellipse cx="60" cy="49" rx="3.2" ry="3.6" fill="#1c110c"/>
                 <circle cx="61" cy="48" r="1.1" fill="#ffffff"/>
                 <ellipse cx="80" cy="49" rx="3.2" ry="3.6" fill="#1c110c"/>
                 <circle cx="81" cy="48" r="1.1" fill="#ffffff"/>
 
-                <!-- Soft Blush & Smile -->
                 <ellipse cx="52" cy="56" rx="4" ry="2.2" fill="#f48fb1" opacity="0.55"/>
                 <ellipse cx="88" cy="56" rx="4" ry="2.2" fill="#f48fb1" opacity="0.55"/>
                 ${mouth}
             </svg>`;
         }
 
-        /* Reusable SVG Generator for Devid (Spiky Hair, Black T-Shirt, Jeans, Cozy Muffler) */
         function getDevidSVG(mode = 'default') {
             const leftArm = mode === 'phone'
                 ? `<path d="M43 84 L56 106 L72 104" stroke="#e2ad8c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
@@ -1148,33 +1166,27 @@
 
             return `
             <svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
-                <!-- Blue Jeans -->
                 <rect x="52" y="132" width="14" height="48" rx="5" fill="#3b5984"/>
                 <rect x="72" y="132" width="14" height="48" rx="5" fill="#2f486d"/>
                 <path d="M48 176 L68 176 C70 176, 71 182, 66 183 L48 183 Z" fill="#1e293b"/>
                 <path d="M70 176 L90 176 C92 176, 93 182, 88 183 L70 183 Z" fill="#1e293b"/>
 
-                <!-- Black T-Shirt -->
                 <path d="M44 80 L94 80 L97 136 L41 136 Z" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
 
                 ${leftArm}
                 ${rightArm}
                 ${phoneProp}
 
-                <!-- Neck & Face -->
                 <rect x="63" y="68" width="12" height="14" rx="4" fill="#e2ad8c"/>
                 <ellipse cx="69" cy="49" rx="22" ry="24" fill="#e8b696"/>
 
-                <!-- Cozy Muffler Around Neck + Hanging End -->
                 <rect x="50" y="72" width="38" height="11" rx="5" fill="#dc2626"/>
                 <rect x="74" y="78" width="10" height="32" rx="3" fill="#b91c1c"/>
                 <line x1="56" y1="72" x2="56" y2="83" stroke="#fca5a5" stroke-width="1.5"/>
                 <line x1="68" y1="72" x2="68" y2="83" stroke="#fca5a5" stroke-width="1.5"/>
 
-                <!-- Spiky Hair -->
                 <path d="M46 44 L44 27 L54 33 L58 17 L67 29 L75 16 L81 30 L91 21 L90 35 L96 33 L92 46 C88 36, 79 33, 69 33 C59 33, 50 36, 46 44 Z" fill="#141416"/>
 
-                <!-- Eyes -->
                 <ellipse cx="59" cy="49" rx="3" ry="3.4" fill="#1c1917"/>
                 <circle cx="60" cy="48" r="1" fill="#ffffff"/>
                 <ellipse cx="79" cy="49" rx="3" ry="3.4" fill="#1c1917"/>
@@ -1182,12 +1194,10 @@
 
                 ${blush}
 
-                <!-- Expression -->
                 <path d="M62 61 Q69 66 76 61" stroke="#7c4438" stroke-width="2" fill="none" stroke-linecap="round"/>
             </svg>`;
         }
 
-        /* Mount All Character Instances on Load */
         function initCharacters() {
             document.getElementById('nurMount1').innerHTML = getNurSVG('default');
             document.getElementById('nurMount3').innerHTML = getNurSVG('skate');
@@ -1252,4 +1262,4 @@
         initCharacters();
     </script>
 </body>
-</html>
+    </html>

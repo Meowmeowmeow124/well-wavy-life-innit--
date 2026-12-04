@@ -604,7 +604,7 @@
             margin-bottom: 1px;
         }
 
-        /* ================= SLIDE 14: COZY CHAI CAFE FINALE ================= */
+        /* ================= SLIDE 14: COZY CHAI CAFE FINALE + SIPPING TEA ================= */
         .cafe-stage {
             background: linear-gradient(180deg, #451a03 0%, #78350f 58%, #92400e 58%, #5c280a 100%);
             height: 255px;
@@ -662,6 +662,37 @@
             z-index: 11;
         }
 
+        /* Lifted Cups That Rise to Mouths & Sip */
+        .sip-cup-nur {
+            position: absolute;
+            left: 88px;
+            bottom: 64px;
+            width: 20px;
+            height: 18px;
+            opacity: 0;
+            z-index: 16;
+        }
+
+        .sip-cup-devid {
+            position: absolute;
+            right: 88px;
+            bottom: 64px;
+            width: 20px;
+            height: 18px;
+            opacity: 0;
+            z-index: 16;
+        }
+
+        .laugh-sparkles {
+            position: absolute;
+            top: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.05rem;
+            opacity: 0;
+            z-index: 18;
+        }
+
         .chai-steam {
             animation: steamUp 1.8s infinite ease-in-out;
         }
@@ -672,28 +703,60 @@
         }
 
         .play-cafe .cafe-nur {
-            animation: walkSitNur 6s ease forwards;
+            animation: walkSitNur 6.8s ease forwards;
         }
         .play-cafe .cafe-devid {
-            animation: walkSitDevid 6s ease forwards;
+            animation: walkSitDevid 6.8s ease forwards;
+        }
+        .play-cafe .sip-cup-nur {
+            animation: cupSipNur 6.8s ease forwards;
+        }
+        .play-cafe .sip-cup-devid {
+            animation: cupSipDevid 6.8s ease forwards;
+        }
+        .play-cafe .laugh-sparkles {
+            animation: showLaugh 6.8s ease forwards;
         }
 
         @keyframes walkSitNur {
             0%   { left: -110px; transform: translateY(0); }
-            30%  { left: 32px; transform: translateY(0); }
-            42%  { left: 36px; transform: translateY(14px); }
-            78%  { left: 36px; transform: translateY(14px) rotate(0deg); }
-            88%  { left: 36px; transform: translateY(10px) rotate(5deg); }
+            28%  { left: 32px; transform: translateY(0); }
+            38%  { left: 36px; transform: translateY(14px); }
+            72%  { left: 36px; transform: translateY(14px); }
+            82%  { left: 36px; transform: translateY(11px) rotate(3deg); }
             100% { left: 36px; transform: translateY(14px) rotate(0deg); }
         }
 
         @keyframes walkSitDevid {
             0%   { right: -110px; transform: translateY(0); }
-            30%  { right: 32px; transform: translateY(0); }
-            42%  { right: 36px; transform: translateY(14px); }
-            78%  { right: 36px; transform: translateY(14px) rotate(0deg); }
-            88%  { right: 36px; transform: translateY(10px) rotate(-5deg); }
+            28%  { right: 32px; transform: translateY(0); }
+            38%  { right: 36px; transform: translateY(14px); }
+            72%  { right: 36px; transform: translateY(14px); }
+            82%  { right: 36px; transform: translateY(11px) rotate(-3deg); }
             100% { right: 36px; transform: translateY(14px) rotate(0deg); }
+        }
+
+        @keyframes cupSipNur {
+            0%, 71% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+            76%     { opacity: 1; transform: translate(12px, -38px) rotate(-25deg); }
+            84%     { opacity: 1; transform: translate(12px, -38px) rotate(-35deg); }
+            91%     { opacity: 1; transform: translate(12px, -38px) rotate(-22deg); }
+            97%     { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+            100%    { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes cupSipDevid {
+            0%, 71% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+            76%     { opacity: 1; transform: translate(-12px, -38px) rotate(25deg); }
+            84%     { opacity: 1; transform: translate(-12px, -38px) rotate(35deg); }
+            91%     { opacity: 1; transform: translate(-12px, -38px) rotate(22deg); }
+            97%     { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+            100%    { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes showLaugh {
+            0%, 80% { opacity: 0; transform: translateX(-50%) scale(0.7); }
+            88%, 100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
         }
 
         /* Buttons */
@@ -1031,12 +1094,22 @@
             <div class="video-stage cafe-stage" id="stage14">
                 <div class="cafe-lights">💡✨💡✨💡</div>
                 <div class="cafe-sign">☕ Cozy Corner Chai Cafe</div>
+                <div class="laugh-sparkles">😂☕😂</div>
 
                 <div class="cafe-nur">
                     <div class="name-tag" style="top:-20px; left:28px;">Nur ✨</div>
                     <div id="nurMount14"></div>
                 </div>
 
+                <!-- Lifted Cup Sipping Animation (Nur) -->
+                <div class="sip-cup-nur">
+                    <svg viewBox="0 0 24 22" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="4" width="15" height="14" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+                        <path d="M18 7 H21 C22 7, 22 14, 21 14 H18" fill="none" stroke="#d97706" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <!-- Center Table, Corner Chairs & Steaming Chai -->
                 <div class="cafe-table-set">
                     <svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg">
                         <rect x="6" y="42" width="12" height="54" rx="4" fill="#451a03"/>
@@ -1050,6 +1123,14 @@
                         <rect x="104" y="40" width="14" height="14" rx="3" fill="#ffffff"/>
                         <path class="chai-steam" d="M68 36 Q65 28 69 20" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
                         <path class="chai-steam" d="M110 36 Q113 28 109 20" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Lifted Cup Sipping Animation (Devid) -->
+                <div class="sip-cup-devid">
+                    <svg viewBox="0 0 24 22" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="4" width="15" height="14" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+                        <path d="M6 7 H3 C2 7, 2 14, 3 14 H6" fill="none" stroke="#d97706" stroke-width="1.5"/>
                     </svg>
                 </div>
 
@@ -1255,8 +1336,8 @@
             st.classList.add('play-cafe');
 
             ['c14_1', 'c14_2'].forEach(id => document.getElementById(id).classList.remove('visible'));
-            setTimeout(() => document.getElementById('c14_1').classList.add('visible'), 2600);
-            setTimeout(() => document.getElementById('c14_2').classList.add('visible'), 4100);
+            setTimeout(() => document.getElementById('c14_1').classList.add('visible'), 2400);
+            setTimeout(() => document.getElementById('c14_2').classList.add('visible'), 3800);
         }
 
         initCharacters();

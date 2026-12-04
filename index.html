@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nur — A Study in Luminescence ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-warm: #fbf5ec;
+            --card-bg: #ffffff;
+            --ink-dark: #26211e;
+            --ink-soft: #665951;
+            --accent-gold: #e59a2d;
+            --accent-rose: #df6474;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top, #fff6e5 0%, #f1dfc7 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            color: var(--ink-dark);
+        }
+
+        .story-card {
+            width: 100%;
+            max-width: 490px;
+            background: var(--card-bg);
+            border-radius: 26px;
+            box-shadow: 0 22px 50px rgba(55, 38, 24, 0.16);
+            border: 1px solid rgba(145, 105, 65, 0.18);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .top-bar {
+            background: #fffaf0;
+            padding: 13px 18px;
+            border-bottom: 1px dashed #e6d1b8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: #7a4e2d;
+        }
+
+        .slide-pill {
+            background: #f6e5cf;
+            color: #6b4426;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 50px;
+        }
+
+        .slide-view {
+            padding: 20px 16px 24px;
+            text-align: center;
+            min-height: 500px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeUp 0.45s ease;
+        }
+
+        .slide-view.active {
+            display: flex;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tag-badge {
+            display: inline-block;
+            margin: 0 auto 7px;
+            background: #fef1db;
+            color: #9e6116;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 5px 13px;
+            border-radius: 50px;
+        }
+
+        h1, h2 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--ink-dark);
+            line-height: 1.25;
+        }
+
+        h1 { font-size: clamp(1.38rem, 5.2vw, 1.75rem); }
+        h2 { font-size: clamp(1.25rem, 4.8vw, 1.58rem); }
+
+        .caption-text {
+            color: var(--ink-soft);
+            font-size: 0.91rem;
+            line-height: 1.52;
+            margin: 7px auto 10px;
+            max-width: 94%;
+        }
+
+        /* Video Animation Stage */
+        .video-stage {
+            position: relative;
+            width: 100%;
+            height: 245px;
+            margin: 6px auto;
+            background: radial-gradient(circle at center, #fffcf6 0%, #f7ead8 100%);
+            border-radius: 20px;
+            border: 1.5px solid #edd9c0;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        /* Floating Character Name Labels */
+        .name-tag {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            color: #26211e;
+            border: 1.5px solid #e59a2d;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .name-tag-devid {
+            border-color: #3b82f6;
+            color: #1e3a8a;
+        }
+
+        .center-top {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Common Character Wrappers */
+        .char-box {
+            width: 145px;
+            height: 200px;
+            position: relative;
+            z-index: 8;
+        }
+
+        /* ================= SLIDE 1: LUMINESCENCE GLOW ================= */
+        .sun-aura {
+            position: absolute;
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 208, 97, 0.65) 0%, rgba(255, 208, 97, 0) 72%);
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: pulseGlow 2.4s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: translateX(-50%) scale(0.95); opacity: 0.75; }
+            50% { transform: translateX(-50%) scale(1.18); opacity: 1; }
+        }
+
+        .gentle-float {
+            animation: gentleFloat 2.3s infinite ease-in-out;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* ================= SLIDE 2: MEGHALAYA -> GUWAHATI FLIGHT ================= */
+        .flight-stage {
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 68%, #86efac 68%, #4ade80 100%);
+        }
+
+        .city-label {
+            position: absolute;
+            bottom: 14px;
+            background: rgba(255,255,255,0.92);
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            z-index: 12;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .plane-group {
+            position: absolute;
+            top: 52px;
+            left: -130px;
+            width: 160px;
+            height: 85px;
+            z-index: 10;
+            animation: flyAcross 4.5s ease-in-out infinite;
+        }
+
+        @keyframes flyAcross {
+            0%   { left: -120px; top: 75px; transform: rotate(-6deg); }
+            45%  { left: 32%; top: 34px; transform: rotate(0deg); }
+            75%  { left: 56%; top: 44px; transform: rotate(4deg); }
+            100% { left: 105%; top: 68px; transform: rotate(6deg); }
+        }
+
+        /* ================= SLIDE 3: ICE SKATING DANCE ================= */
+        .ice-stage {
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 66%, #bae6fd 66%, #7dd3fc 100%);
+        }
+
+        .skater-nur {
+            position: absolute;
+            bottom: 20px;
+            width: 140px;
+            height: 195px;
+            animation: iceSkateDance 3.2s infinite ease-in-out;
+            z-index: 9;
+        }
+
+        @keyframes iceSkateDance {
+            0%   { transform: translateX(-68px) rotate(-7deg) translateY(0); }
+            25%  { transform: translateX(0px) rotate(6deg) translateY(-12px); }
+            50%  { transform: translateX(68px) rotate(8deg) translateY(0); }
+            75%  { transform: translateX(0px) rotate(-6deg) translateY(-12px); }
+            100% { transform: translateX(-68px) rotate(-7deg) translateY(0); }
+        }
+
+        /* ================= SLIDE 5: ROLLING IN CIRCLE (WAVY HAIR) ================= */
+        .spin-nur {
+            animation: circleSpinFlaunt 2.6s infinite ease-in-out;
+            transform-origin: center center;
+        }
+
+        @keyframes circleSpinFlaunt {
+            0%   { transform: rotate(0deg) scale(1); }
+            25%  { transform: rotate(12deg) scale(1.04) translateX(12px); }
+            50%  { transform: rotate(360deg) scale(1.06); }
+            75%  { transform: rotate(348deg) scale(1.04) translateX(-12px); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* ================= SLIDE 6: SINGING ANIMATION ================= */
+        .singing-nur {
+            animation: singSway 2.4s infinite ease-in-out;
+        }
+
+        @keyframes singSway {
+            0%, 100% { transform: rotate(-3deg) translateY(0); }
+            50% { transform: rotate(3deg) translateY(-5px); }
+        }
+
+        .note-float {
+            position: absolute;
+            font-size: 1.25rem;
+            opacity: 0;
+            animation: noteRise 2.2s infinite ease-out;
+            z-index: 15;
+        }
+        .nf1 { left: 26%; bottom: 130px; animation-delay: 0s; }
+        .nf2 { right: 26%; bottom: 145px; animation-delay: 0.7s; }
+        .nf3 { left: 32%; bottom: 165px; animation-delay: 1.4s; }
+
+        @keyframes noteRise {
+            0% { opacity: 0; transform: translateY(0) scale(0.7); }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-42px) scale(1.2); }
+        }
+
+        /* ================= SLIDE 7: A+ QUALITIES ================= */
+        .aplus-badge {
+            position: absolute;
+            background: #ffffff;
+            border: 1.5px solid #e59a2d;
+            color: #9a3412;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            animation: badgeBob 2.2s infinite ease-in-out;
+            z-index: 14;
+        }
+        .ap1 { top: 44px; left: 14px; animation-delay: 0s; }
+        .ap2 { top: 44px; right: 14px; animation-delay: 0.5s; }
+        .ap3 { bottom: 48px; left: 14px; animation-delay: 1s; }
+        .ap4 { bottom: 48px; right: 14px; animation-delay: 1.5s; }
+
+        @keyframes badgeBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* ================= SLIDE 8: CUTE NON-COCKY PRETTY POSE ================= */
+        .cute-tilt {
+            animation: cuteShyTilt 2.5s infinite ease-in-out;
+        }
+        @keyframes cuteShyTilt {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            30% { transform: rotate(-5deg) translateY(-4px); }
+            70% { transform: rotate(5deg) translateY(-4px); }
+        }
+
+        /* ================= SLIDE 10: DEVID NERVOUS TENSION ================= */
+        .nervous-shake {
+            animation: panicShake 0.35s infinite linear;
+        }
+        @keyframes panicShake {
+            0%   { transform: translateX(0) rotate(0deg); }
+            25%  { transform: translateX(-3px) rotate(-1.5deg); }
+            50%  { transform: translateX(3px) rotate(1.5deg); }
+            75%  { transform: translateX(-2px) rotate(-1deg); }
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+
+        .thought-bubble {
+            position: absolute;
+            top: 38px;
+            right: 22px;
+            background: #fff;
+            border: 1.5px solid #3b82f6;
+            color: #1e3a8a;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 14px;
+            z-index: 15;
+            animation: pulseThought 1.4s infinite ease-in-out;
+        }
+        @keyframes pulseThought {
+            0%, 100% { transform: scale(0.96); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* ================= SLIDE 11: CREEPY DM 100% BLOCKED ================= */
+        .dm-meter {
+            position: absolute;
+            top: 42px;
+            left: 14px;
+            background: #fee2e2;
+            border: 1.5px solid #ef4444;
+            color: #991b1b;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.74rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            z-index: 15;
+            animation: alarmBlink 0.9s infinite alternate;
+        }
+        @keyframes alarmBlink {
+            from { transform: scale(0.97); }
+            to { transform: scale(1.04); background: #fecaca; }
+        }
+
+        .typing-phone {
+            position: absolute;
+            bottom: 34px;
+            right: 22px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.72rem;
+            padding: 7px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #64748b;
+            z-index: 15;
+        }
+
+        /* ================= SLIDE 12: MUFFLER COMPLIMENT & MELTING ================= */
+        .s12-devid {
+            position: absolute;
+            left: 28px;
+            bottom: 14px;
+            width: 125px;
+            height: 190px;
+            transform-origin: bottom center;
+            z-index: 9;
+        }
+
+        .s12-nur {
+            position: absolute;
+            right: -135px;
+            bottom: 14px;
+            width: 125px;
+            height: 190px;
+            z-index: 9;
+        }
+
+        .s12-bubble {
+            position: absolute;
+            top: 42px;
+            right: 14px;
+            background: #ffffff;
+            border: 1.5px solid #e59a2d;
+            color: #26211e;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 14px;
+            opacity: 0;
+            z-index: 18;
+        }
+
+        .melt-puddle {
+            position: absolute;
+            left: 36px;
+            bottom: 12px;
+            width: 110px;
+            height: 24px;
+            background: radial-gradient(ellipse at center, #fb7185 0%, #3b82f6 65%, #18181b 100%);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.2);
+            z-index: 8;
+        }
+
+        .play-s12 .s12-nur {
+            animation: nurWalkIn12 4.8s ease forwards;
+        }
+        .play-s12 .s12-bubble {
+            animation: showBubble12 4.8s ease forwards;
+        }
+        .play-s12 .s12-devid {
+            animation: devidMelt12 4.8s ease forwards;
+        }
+        .play-s12 .melt-puddle {
+            animation: puddleGrow12 4.8s ease forwards;
+        }
+
+        @keyframes nurWalkIn12 {
+            0%   { right: -135px; }
+            28%  { right: 26px; }
+            100% { right: 26px; }
+        }
+        @keyframes showBubble12 {
+            0%, 28% { opacity: 0; transform: translateY(6px); }
+            36%, 100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes devidMelt12 {
+            0%, 42% { transform: scaleY(1) scaleX(1); opacity: 1; filter: none; }
+            55%     { transform: scaleY(0.95) scaleX(1.06); filter: hue-rotate(-30deg) saturate(2); }
+            82%, 100% { transform: scaleY(0.08) scaleX(1.55); opacity: 0; }
+        }
+        @keyframes puddleGrow12 {
+            0%, 60% { opacity: 0; transform: scale(0.2); }
+            85%, 100% { opacity: 0.95; transform: scale(1.1); }
+        }
+
+        /* ================= SLIDE 13: COLD WEATHER MEGHALAYA FLEX ================= */
+        .cold-stage {
+            background: linear-gradient(180deg, #1e3a8a 0%, #3b82f6 70%, #dbeafe 70%, #bfdbfe 100%);
+        }
+
+        .snow-layer {
+            position: absolute;
+            inset: 0;
+            color: #ffffff;
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 12;
+        }
+
+        .s13-devid {
+            position: absolute;
+            left: 24px;
+            bottom: 14px;
+            width: 120px;
+            height: 185px;
+            animation: freezeShiver 0.25s infinite linear;
+            z-index: 9;
+        }
+
+        @keyframes freezeShiver {
+            0% { transform: translateX(-2px); }
+            50% { transform: translateX(2px); }
+            100% { transform: translateX(-2px); }
+        }
+
+        .s13-nur {
+            position: absolute;
+            right: -130px;
+            bottom: 14px;
+            width: 120px;
+            height: 185px;
+            z-index: 9;
+        }
+
+        .play-s13 .s13-nur {
+            animation: nurChillEnter 2.2s ease forwards;
+        }
+
+        @keyframes nurChillEnter {
+            0% { right: -130px; }
+            100% { right: 24px; }
+        }
+
+        /* Chat Bubbles Below/Inside Convo Scenes */
+        .chat-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .chat-msg {
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            line-height: 1.38;
+            max-width: 88%;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .chat-msg.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .msg-nur {
+            align-self: flex-start;
+            background: #fff8eb;
+            border: 1.5px solid #e59a2d;
+            color: #26211e;
+            text-align: left;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-devid {
+            align-self: flex-end;
+            background: #2563eb;
+            color: #ffffff;
+            text-align: right;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-sender {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            opacity: 0.82;
+            margin-bottom: 1px;
+        }
+
+        /* ================= SLIDE 14: COZY CHAI CAFE FINALE ================= */
+        .cafe-stage {
+            background: linear-gradient(180deg, #451a03 0%, #78350f 58%, #92400e 58%, #5c280a 100%);
+            height: 255px;
+        }
+
+        .cafe-lights {
+            position: absolute;
+            top: 8px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.95rem;
+            letter-spacing: 6px;
+            z-index: 12;
+        }
+
+        .cafe-sign {
+            position: absolute;
+            top: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fef3c7;
+            color: #78350f;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.74rem;
+            padding: 3px 12px;
+            border-radius: 50px;
+            z-index: 12;
+        }
+
+        .cafe-nur {
+            position: absolute;
+            left: -120px;
+            bottom: 22px;
+            width: 115px;
+            height: 175px;
+            z-index: 9;
+        }
+
+        .cafe-devid {
+            position: absolute;
+            right: -120px;
+            bottom: 22px;
+            width: 115px;
+            height: 175px;
+            z-index: 9;
+        }
+
+        .cafe-table-set {
+            position: absolute;
+            left: 50%;
+            bottom: 16px;
+            transform: translateX(-50%);
+            width: 170px;
+            height: 95px;
+            z-index: 11;
+        }
+
+        .chai-steam {
+            animation: steamUp 1.8s infinite ease-in-out;
+        }
+        @keyframes steamUp {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 0.9; }
+            100% { opacity: 0; transform: translateY(-12px); }
+        }
+
+        .play-cafe .cafe-nur {
+            animation: walkSitNur 6s ease forwards;
+        }
+        .play-cafe .cafe-devid {
+            animation: walkSitDevid 6s ease forwards;
+        }
+
+        @keyframes walkSitNur {
+            0%   { left: -110px; transform: translateY(0); }
+            30%  { left: 32px; transform: translateY(0); }
+            42%  { left: 36px; transform: translateY(14px); } /* Sits in corner chair */
+            78%  { left: 36px; transform: translateY(14px) rotate(0deg); }
+            88%  { left: 36px; transform: translateY(10px) rotate(5deg); } /* Laughs & sips chai */
+            100% { left: 36px; transform: translateY(14px) rotate(0deg); }
+        }
+
+        @keyframes walkSitDevid {
+            0%   { right: -110px; transform: translateY(0); }
+            30%  { right: 32px; transform: translateY(0); }
+            42%  { right: 36px; transform: translateY(14px); } /* Sits in corner chair */
+            78%  { right: 36px; transform: translateY(14px) rotate(0deg); }
+            88%  { right: 36px; transform: translateY(10px) rotate(-5deg); } /* Laughs & sips chai */
+            100% { right: 36px; transform: translateY(14px) rotate(0deg); }
+        }
+
+        /* Buttons */
+        .btn-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: var(--accent-rose);
+            color: #ffffff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(223, 100, 116, 0.28);
+            transition: transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.04);
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.96rem;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(229, 154, 45, 0.32);
+        }
+
+        .btn-secondary {
+            background: #f6e5cf;
+            color: #5c3a1e;
+            border: 1.5px solid #dec09b;
+            padding: 10px 16px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="story-card">
+        <div class="top-bar">
+            <span class="brand-title">✨ Nur — A Study in Luminescence</span>
+            <span class="slide-pill" id="slideCounter">1 / 14</span>
+        </div>
+
+        <!-- ==================== SLIDE 1: MEANING OF NUR ==================== -->
+        <div class="slide-view active" id="slide1">
+            <div>
+                <div class="tag-badge">Chapter 1 • The Meaning</div>
+                <h1>you knowww the meaning of Nur is literally “light” ✨</h1>
+                <p class="caption-text">Warm golden-hour energy that brightens up every single room she walks into.</p>
+            </div>
+            <div class="video-stage">
+                <div class="sun-aura"></div>
+                <div class="name-tag center-top">Nur ✨</div>
+                <div class="char-box gentle-float" id="nurMount1"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(2)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: MEGHALAYA TO GUWAHATI PLANE ==================== -->
+        <div class="slide-view" id="slide2">
+            <div>
+                <div class="tag-badge">Chapter 2 • The Journey</div>
+                <h2>From Meghalaya to Guwahati ✈️</h2>
+                <p class="caption-text">Leaving the misty hills of Meghalaya behind and flying into Guwahati for a brand-new chapter.</p>
+            </div>
+            <div class="video-stage flight-stage">
+                <div class="city-label" style="left:12px;">⛰️ Meghalaya</div>
+                <div class="city-label" style="right:12px;">🌆 Guwahati</div>
+                <div class="plane-group">
+                    <div class="name-tag" style="top:-22px; left:36px;">Nur ✈️</div>
+                    <svg viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Airplane Body -->
+                        <path d="M20 52 L135 52 C155 52, 168 46, 172 42 C166 36, 150 34, 132 34 L45 34 L25 14 L12 14 L22 36 L10 42 L10 48 Z" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                        <!-- Wing -->
+                        <path d="M72 44 L105 44 L82 68 L64 68 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+                        <!-- Windows with Nur peeking out -->
+                        <circle cx="95" cy="42" r="5" fill="#bae6fd" stroke="#475569" stroke-width="1.2"/>
+                        <circle cx="112" cy="42" r="6.5" fill="#fef3c7" stroke="#e59a2d" stroke-width="1.5"/>
+                        <!-- Mini Nur in Window -->
+                        <circle cx="112" cy="42" r="4" fill="#eab696"/>
+                        <path d="M107 42 C107 37, 117 37, 117 42" stroke="#291711" stroke-width="2.5" fill="none"/>
+                        <circle cx="129" cy="42" r="5" fill="#bae6fd" stroke="#475569" stroke-width="1.2"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(3)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: NEW PLACE & ICE SKATING DANCE ==================== -->
+        <div class="slide-view" id="slide3">
+            <div>
+                <div class="tag-badge">Chapter 3 • New Surroundings</div>
+                <h2>A new place, new surrounding, can Nur come victorious here?? 😔</h2>
+                <p class="caption-text">Plot twist: She steps onto the ice and starts dancing rockingly on skates! ⛸️🔥</p>
+            </div>
+            <div class="video-stage ice-stage">
+                <div class="skater-nur">
+                    <div class="name-tag center-top" style="top:-18px;">Nur ⛸️💃</div>
+                    <div id="nurMount3"></div>
+                </div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(4)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: INTERACTIVE QUESTION ==================== -->
+        <div class="slide-view" id="slide4">
+            <div style="margin:auto 0;">
+                <div class="tag-badge">Quick Question 🤔</div>
+                <h1 style="margin: 14px 0;">“well bro, how is Nur exactly?”</h1>
+                <p class="caption-text">Tap below to unlock the official breakdown of Nur.</p>
+                <div class="btn-bar" style="margin-top:20px;">
+                    <button class="btn-gold" onclick="nextSlide(5)">Click to know.. ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: WAVY HAIR FLAUNT ==================== -->
+        <div class="slide-view" id="slide5">
+            <div>
+                <div class="tag-badge">Trait #1 • Iconic Hair</div>
+                <h2>“well, she got the most amazing pair of hair, ‘Wavy’ to be precise”</h2>
+                <p class="caption-text">Spinning in circles effortlessly with those gorgeous wavy curls.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag center-top">Nur 🌊✨</div>
+                <div class="char-box spin-nur" id="nurMount5"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(6)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: MELODIOUS SINGING ==================== -->
+        <div class="slide-view" id="slide6">
+            <div>
+                <div class="tag-badge">Trait #2 • Hidden Talent</div>
+                <h2>“she singsss as well, fyi... very sweet soft melodious voice”</h2>
+                <p class="caption-text">Soft melodies that sound like pure calm.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag center-top">Nur 🎤🎶</div>
+                <span class="note-float nf1">🎵</span>
+                <span class="note-float nf2">🎶</span>
+                <span class="note-float nf3">✨</span>
+                <div class="char-box singing-nur" id="nurMount6"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(7)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: ALL A+ QUALITIES ==================== -->
+        <div class="slide-view" id="slide7">
+            <div>
+                <div class="tag-badge">Trait #3 • Pure Heart</div>
+                <h2>“She is kind, helpful, a good person, she listens, she got all A+ qualities”</h2>
+                <p class="caption-text">Genuine warmth and patience that makes everyone feel heard.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag center-top">Nur 🌟</div>
+                <div class="aplus-badge ap1">A+ Kindness 💛</div>
+                <div class="aplus-badge ap2">A+ Listener 🎧</div>
+                <div class="aplus-badge ap3">A+ Helpful 🤝</div>
+                <div class="aplus-badge ap4">A+ Vibes ✨</div>
+                <div class="char-box gentle-float" id="nurMount7"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(8)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: CUTE PRETTY (NOT COCKY) ==================== -->
+        <div class="slide-view" id="slide8">
+            <div>
+                <div class="tag-badge">Trait #4 • Effortless</div>
+                <h2>“and ehmm she is damnnn wayyy so prettyyyyyyy legit just wow”</h2>
+                <p class="caption-text">Not even trying to show off—just effortlessly cute and radiant.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag center-top">Nur 🌸😊</div>
+                <div class="char-box cute-tilt" id="nurMount8"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(9)">Now Enter: Devid →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: MYSELF DEVID ENTRY ==================== -->
+        <div class="slide-view" id="slide9">
+            <div>
+                <div class="tag-badge">Part 2 • How We Met</div>
+                <h1>“Myself devid”</h1>
+                <p class="caption-text">Spiky hair, black t-shirt, jeans, and the legendary muffler.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag name-tag-devid center-top">Devid 🧣</div>
+                <div class="char-box gentle-float" id="devidMount9"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(10)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: NERVOUS OVERTHINKING ==================== -->
+        <div class="slide-view" id="slide10">
+            <div>
+                <div class="tag-badge">Step 1 • Overthinking Mode</div>
+                <h2>“Well how will i say hi to her? should i? Should i not? Nervous godd”</h2>
+                <p class="caption-text">Brain running at 1000 RPM trying to figure out a normal “Hi”.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag name-tag-devid center-top">Devid 😰</div>
+                <div class="thought-bubble">Hi? Hello? Hey?? 🤯💦</div>
+                <div class="char-box nervous-shake" id="devidMount10"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(11)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: CREEPY DM 100% BLOCKED ==================== -->
+        <div class="slide-view" id="slide11">
+            <div>
+                <div class="tag-badge">Step 2 • Bold Risk 😂</div>
+                <h2>“well i got confidence uhhhh, dm karunga (creepy move, blocked%=100)”</h2>
+                <p class="caption-text">Sweating bullets while typing a DM praying not to get blocked instantly.</p>
+            </div>
+            <div class="video-stage">
+                <div class="name-tag name-tag-devid center-top">Devid 📱💦</div>
+                <div class="dm-meter">⚠️ Blocked % = 100</div>
+                <div class="typing-phone">💬 Typing DM... 😰</div>
+                <div class="char-box nervous-shake" id="devidMount11"></div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(12)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: MUFFLER COMPLIMENT & MELT ==================== -->
+        <div class="slide-view" id="slide12">
+            <div>
+                <div class="tag-badge">Step 3 • The Muffler Incident 😂</div>
+                <h2>“Okay well the convo is goin well okay nervous what should i talk more ehm ehm”</h2>
+                <p class="caption-text">Watch what happens when Nur randomly walks in and compliments the muffler…</p>
+            </div>
+            <div class="video-stage" id="stage12">
+                <div class="s12-bubble">Nur: “oh i think your muffler's cute”</div>
+
+                <!-- Devid Melting -->
+                <div class="s12-devid">
+                    <div class="name-tag name-tag-devid" style="top:-22px; left:24px;">Devid 😳</div>
+                    <div id="devidMount12"></div>
+                </div>
+                <div class="melt-puddle"></div>
+
+                <!-- Nur Entering -->
+                <div class="s12-nur">
+                    <div class="name-tag" style="top:-22px; left:30px;">Nur ✨</div>
+                    <div id="nurMount12"></div>
+                </div>
+            </div>
+            <div class="btn-bar">
+                <button class="btn-secondary" onclick="replayS12()">Replay Melt ↺</button>
+                <button class="btn-primary" onclick="nextSlide(13)">Next →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 13: COLD WEATHER MEGHALAYA FLEX ==================== -->
+        <div class="slide-view" id="slide13">
+            <div>
+                <div class="tag-badge">Step 4 • Weather Reality Check ❄️</div>
+                <h2>Freezing Cold vs. Meghalaya Chill</h2>
+            </div>
+            <div class="video-stage cold-stage" id="stage13" style="height: 205px;">
+                <div class="snow-layer">❄️ &nbsp;&nbsp; ❄️ &nbsp;&nbsp;&nbsp;&nbsp; ❄️ &nbsp;&nbsp; ❄️</div>
+
+                <div class="s13-devid">
+                    <div class="name-tag name-tag-devid" style="top:-20px; left:22px;">Devid 🥶</div>
+                    <div id="devidMount13"></div>
+                </div>
+
+                <div class="s13-nur">
+                    <div class="name-tag" style="top:-20px; left:28px;">Nur 😌</div>
+                    <div id="nurMount13"></div>
+                </div>
+            </div>
+
+            <div class="chat-stack">
+                <div class="chat-msg msg-nur" id="c13_1">
+                    <span class="msg-sender">Nur</span>
+                    lol, so weak 💅
+                </div>
+                <div class="chat-msg msg-devid" id="c13_2">
+                    <span class="msg-sender">Devid</span>
+                    wdymm its so colddd 🥶
+                </div>
+                <div class="chat-msg msg-nur" id="c13_3">
+                    <span class="msg-sender">Nur</span>
+                    well i from meghalaya innit? This is just normal weather 😌
+                </div>
+            </div>
+
+            <div class="btn-bar">
+                <button class="btn-primary" onclick="nextSlide(14)">Final Scene: Chai Cafe ☕ →</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 14: COZY CHAI CAFE FINALE ==================== -->
+        <div class="slide-view" id="slide14">
+            <div>
+                <div class="tag-badge">Finale • Cozy Corner Table ☕</div>
+                <h2>Chai & Laughs</h2>
+            </div>
+
+            <div class="video-stage cafe-stage" id="stage14">
+                <div class="cafe-lights">💡✨💡✨💡</div>
+                <div class="cafe-sign">☕ Cozy Corner Chai Cafe</div>
+
+                <!-- Nur Walking In & Sitting -->
+                <div class="cafe-nur">
+                    <div class="name-tag" style="top:-20px; left:28px;">Nur ✨</div>
+                    <div id="nurMount14"></div>
+                </div>
+
+                <!-- Center Table, Corner Chairs & Steaming Chai -->
+                <div class="cafe-table-set">
+                    <svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Left Corner Chair Back -->
+                        <rect x="6" y="42" width="12" height="54" rx="4" fill="#451a03"/>
+                        <rect x="6" y="66" width="32" height="8" rx="3" fill="#78350f"/>
+                        <!-- Right Corner Chair Back -->
+                        <rect x="162" y="42" width="12" height="54" rx="4" fill="#451a03"/>
+                        <rect x="142" y="66" width="32" height="8" rx="3" fill="#78350f"/>
+                        <!-- Cozy Wooden Table -->
+                        <rect x="44" y="54" width="92" height="8" rx="4" fill="#fbbf24"/>
+                        <rect x="85" y="62" width="10" height="34" fill="#b45309"/>
+                        <rect x="66" y="92" width="48" height="6" rx="3" fill="#78350f"/>
+                        <!-- Two Cups of Chai -->
+                        <rect x="62" y="40" width="14" height="14" rx="3" fill="#ffffff"/>
+                        <rect x="104" y="40" width="14" height="14" rx="3" fill="#ffffff"/>
+                        <!-- Rising Chai Steam -->
+                        <path class="chai-steam" d="M68 36 Q65 28 69 20" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path class="chai-steam" d="M110 36 Q113 28 109 20" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Devid Walking In & Sitting -->
+                <div class="cafe-devid">
+                    <div class="name-tag name-tag-devid" style="top:-20px; left:22px;">Devid 🧣</div>
+                    <div id="devidMount14"></div>
+                </div>
+            </div>
+
+            <div class="chat-stack">
+                <div class="chat-msg msg-devid" id="c14_1">
+                    <span class="msg-sender">Devid</span>
+                    eh this is nice, a 10/10 tea indeed ☕
+                </div>
+                <div class="chat-msg msg-nur" id="c14_2">
+                    <span class="msg-sender">Nur</span>
+                    hehe well i can never be wrong 😌
+                </div>
+            </div>
+
+            <div class="btn-bar">
+                <button class="btn-secondary" onclick="replayS14()">Replay Cafe ↺</button>
+                <button class="btn-primary" onclick="nextSlide(1)">Start Over ↺</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL_SLIDES = 14;
+
+        /* Reusable SVG Generator for Nur (Voluminous Wavy/Curly Hair, Warm Smile, Black Top, Watch) */
+        function getNurSVG(mode = 'default') {
+            const leftArm = mode === 'sing'
+                ? `<path d="M48 84 L38 106 L58 104" stroke="#e5b090" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : mode === 'cute'
+                ? `<path d="M48 84 L36 66 L52 54" stroke="#e5b090" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : `<path d="M48 84 L36 112" stroke="#e5b090" stroke-width="8" stroke-linecap="round"/>`;
+
+            const rightArm = mode === 'chai'
+                ? `<path d="M92 84 L106 102 L96 108" stroke="#e5b090" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : `<path d="M92 84 L104 112" stroke="#e5b090" stroke-width="8" stroke-linecap="round"/>`;
+
+            const skates = mode === 'skate'
+                ? `<rect x="49" y="175" width="22" height="7" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+                   <line x1="47" y1="185" x2="73" y2="185" stroke="#38bdf8" stroke-width="2.5"/>
+                   <rect x="70" y="175" width="22" height="7" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+                   <line x1="68" y1="185" x2="94" y2="185" stroke="#38bdf8" stroke-width="2.5"/>`
+                : `<path d="M51 176 L70 176 C72 176, 73 182, 68 183 L51 183 Z" fill="#1e293b"/>
+                   <path d="M71 176 L90 176 C92 176, 93 182, 88 183 L71 183 Z" fill="#1e293b"/>`;
+
+            const mouth = mode === 'sing'
+                ? `<ellipse cx="70" cy="61" rx="3.5" ry="4" fill="#be4b5a"/>`
+                : `<path d="M62 60 Q70 67 78 60" stroke="#b5525c" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+
+            return `
+            <svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Voluminous Wavy Curly Hair (Back) -->
+                <path d="M36 42 C18 62, 16 96, 26 118 C32 128, 44 126, 48 116 L92 116 C96 126, 108 128, 114 118 C124 96, 122 62, 104 42 Z" fill="#2b1810"/>
+                <!-- Curly Waves Texture -->
+                <circle cx="28" cy="86" r="10" fill="#2b1810"/>
+                <circle cx="26" cy="106" r="11" fill="#3a2015"/>
+                <circle cx="112" cy="86" r="10" fill="#2b1810"/>
+                <circle cx="114" cy="106" r="11" fill="#3a2015"/>
+
+                <!-- Jeans -->
+                <rect x="54" y="132" width="13" height="46" rx="5" fill="#334155"/>
+                <rect x="73" y="132" width="13" height="46" rx="5" fill="#1e293b"/>
+                ${skates}
+
+                <!-- Stylish Black Top -->
+                <path d="M47 80 L93 80 L97 134 L43 134 Z" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
+                <path d="M60 80 Q70 89 80 80" stroke="#3f3f46" stroke-width="1.8" fill="none"/>
+
+                ${leftArm}
+                ${rightArm}
+                <!-- Smartwatch on Left Wrist -->
+                <rect x="33" y="104" width="7" height="5" rx="1.5" fill="#475569"/>
+
+                <!-- Neck & Face -->
+                <rect x="64" y="68" width="12" height="14" rx="4" fill="#dfa684"/>
+                <ellipse cx="70" cy="49" rx="23" ry="24" fill="#eab696"/>
+
+                <!-- Wavy Curly Bangs & Side Curls -->
+                <path d="M45 48 C43 22, 62 17, 70 22 C78 17, 97 22, 95 48 C91 34, 79 29, 70 32 C61 29, 49 34, 45 48 Z" fill="#2b1810"/>
+                <path d="M45 45 C36 68, 36 96, 44 116" stroke="#3a2015" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M95 45 C104 68, 104 96, 96 116" stroke="#3a2015" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+                <!-- Warm Expressive Eyes -->
+                <ellipse cx="60" cy="49" rx="3.2" ry="3.6" fill="#1c110c"/>
+                <circle cx="61" cy="48" r="1.1" fill="#ffffff"/>
+                <ellipse cx="80" cy="49" rx="3.2" ry="3.6" fill="#1c110c"/>
+                <circle cx="81" cy="48" r="1.1" fill="#ffffff"/>
+
+                <!-- Soft Blush & Smile -->
+                <ellipse cx="52" cy="56" rx="4" ry="2.2" fill="#f48fb1" opacity="0.55"/>
+                <ellipse cx="88" cy="56" rx="4" ry="2.2" fill="#f48fb1" opacity="0.55"/>
+                ${mouth}
+            </svg>`;
+        }
+
+        /* Reusable SVG Generator for Devid (Spiky Hair, Black T-Shirt, Jeans, Cozy Muffler) */
+        function getDevidSVG(mode = 'default') {
+            const leftArm = mode === 'phone'
+                ? `<path d="M43 84 L56 106 L72 104" stroke="#e2ad8c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : mode === 'chai'
+                ? `<path d="M43 84 L30 102 L40 108" stroke="#e2ad8c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : `<path d="M43 84 L33 114" stroke="#e2ad8c" stroke-width="8" stroke-linecap="round"/>`;
+
+            const rightArm = mode === 'phone'
+                ? `<path d="M95 84 L86 106 L74 104" stroke="#e2ad8c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                : `<path d="M95 84 L105 114" stroke="#e2ad8c" stroke-width="8" stroke-linecap="round"/>`;
+
+            const phoneProp = mode === 'phone'
+                ? `<rect x="65" y="96" width="12" height="19" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>`
+                : '';
+
+            const blush = mode === 'blush'
+                ? `<ellipse cx="53" cy="55" rx="5.5" ry="3" fill="#ef4444" opacity="0.8"/>
+                   <ellipse cx="85" cy="55" rx="5.5" ry="3" fill="#ef4444" opacity="0.8"/>`
+                : '';
+
+            return `
+            <svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Blue Jeans -->
+                <rect x="52" y="132" width="14" height="48" rx="5" fill="#3b5984"/>
+                <rect x="72" y="132" width="14" height="48" rx="5" fill="#2f486d"/>
+                <path d="M48 176 L68 176 C70 176, 71 182, 66 183 L48 183 Z" fill="#1e293b"/>
+                <path d="M70 176 L90 176 C92 176, 93 182, 88 183 L70 183 Z" fill="#1e293b"/>
+
+                <!-- Black T-Shirt -->
+                <path d="M44 80 L94 80 L97 136 L41 136 Z" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
+
+                ${leftArm}
+                ${rightArm}
+                ${phoneProp}
+
+                <!-- Neck & Face -->
+                <rect x="63" y="68" width="12" height="14" rx="4" fill="#e2ad8c"/>
+                <ellipse cx="69" cy="49" rx="22" ry="24" fill="#e8b696"/>
+
+                <!-- Cozy Muffler Around Neck + Hanging End -->
+                <rect x="50" y="72" width="38" height="11" rx="5" fill="#dc2626"/>
+                <rect x="74" y="78" width="10" height="32" rx="3" fill="#b91c1c"/>
+                <line x1="56" y1="72" x2="56" y2="83" stroke="#fca5a5" stroke-width="1.5"/>
+                <line x1="68" y1="72" x2="68" y2="83" stroke="#fca5a5" stroke-width="1.5"/>
+
+                <!-- Spiky Hair -->
+                <path d="M46 44 L44 27 L54 33 L58 17 L67 29 L75 16 L81 30 L91 21 L90 35 L96 33 L92 46 C88 36, 79 33, 69 33 C59 33, 50 36, 46 44 Z" fill="#141416"/>
+
+                <!-- Eyes -->
+                <ellipse cx="59" cy="49" rx="3" ry="3.4" fill="#1c1917"/>
+                <circle cx="60" cy="48" r="1" fill="#ffffff"/>
+                <ellipse cx="79" cy="49" rx="3" ry="3.4" fill="#1c1917"/>
+                <circle cx="80" cy="48" r="1" fill="#ffffff"/>
+
+                ${blush}
+
+                <!-- Expression -->
+                <path d="M62 61 Q69 66 76 61" stroke="#7c4438" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        /* Mount All Character Instances on Load */
+        function initCharacters() {
+            document.getElementById('nurMount1').innerHTML = getNurSVG('default');
+            document.getElementById('nurMount3').innerHTML = getNurSVG('skate');
+            document.getElementById('nurMount5').innerHTML = getNurSVG('default');
+            document.getElementById('nurMount6').innerHTML = getNurSVG('sing');
+            document.getElementById('nurMount7').innerHTML = getNurSVG('default');
+            document.getElementById('nurMount8').innerHTML = getNurSVG('cute');
+            document.getElementById('nurMount12').innerHTML = getNurSVG('default');
+            document.getElementById('nurMount13').innerHTML = getNurSVG('default');
+            document.getElementById('nurMount14').innerHTML = getNurSVG('chai');
+
+            document.getElementById('devidMount9').innerHTML = getDevidSVG('default');
+            document.getElementById('devidMount10').innerHTML = getDevidSVG('default');
+            document.getElementById('devidMount11').innerHTML = getDevidSVG('phone');
+            document.getElementById('devidMount12').innerHTML = getDevidSVG('blush');
+            document.getElementById('devidMount13').innerHTML = getDevidSVG('default');
+            document.getElementById('devidMount14').innerHTML = getDevidSVG('chai');
+        }
+
+        function nextSlide(num) {
+            for (let i = 1; i <= TOTAL_SLIDES; i++) {
+                document.getElementById('slide' + i).classList.remove('active');
+            }
+            document.getElementById('slide' + num).classList.add('active');
+            document.getElementById('slideCounter').innerText = `${num} / ${TOTAL_SLIDES}`;
+
+            if (num === 12) replayS12();
+            if (num === 13) playS13();
+            if (num === 14) replayS14();
+        }
+
+        function replayS12() {
+            const st = document.getElementById('stage12');
+            st.classList.remove('play-s12');
+            void st.offsetWidth;
+            st.classList.add('play-s12');
+        }
+
+        function playS13() {
+            const st = document.getElementById('stage13');
+            st.classList.remove('play-s13');
+            void st.offsetWidth;
+            st.classList.add('play-s13');
+
+            ['c13_1', 'c13_2', 'c13_3'].forEach(id => document.getElementById(id).classList.remove('visible'));
+            setTimeout(() => document.getElementById('c13_1').classList.add('visible'), 1100);
+            setTimeout(() => document.getElementById('c13_2').classList.add('visible'), 2300);
+            setTimeout(() => document.getElementById('c13_3').classList.add('visible'), 3600);
+        }
+
+        function replayS14() {
+            const st = document.getElementById('stage14');
+            st.classList.remove('play-cafe');
+            void st.offsetWidth;
+            st.classList.add('play-cafe');
+
+            ['c14_1', 'c14_2'].forEach(id => document.getElementById(id).classList.remove('visible'));
+            setTimeout(() => document.getElementById('c14_1').classList.add('visible'), 2600);
+            setTimeout(() => document.getElementById('c14_2').classList.add('visible'), 4100);
+        }
+
+        initCharacters();
+    </script>
+</body>
+</html>
